@@ -27,6 +27,4 @@ jobs:
           context: .
           file: docker/Dockerfile.${{ matrix.flavor }}
           push: true
-          tags: |
-            quocnguyenx43/devbox-${{ matrix.flavor }}:latest
-            quocnguyenx43/devbox-${{ matrix.flavor }}:${{ github.sha }}
+          tags: quocnguyenx43/devbox-${{ matrix.flavor }}:latest
