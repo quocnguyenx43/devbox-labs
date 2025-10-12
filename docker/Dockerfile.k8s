@@ -6,13 +6,13 @@ FROM quocnguyen43/devbox-base:latest
 # -------------------------------------------------------------------
 # Metadata
 # -------------------------------------------------------------------
-LABEL org.opencontainers.image.title="DevBox K8S" \
+LABEL org.opencontainers.image.title="DevBox K8s" \
       org.opencontainers.image.description="Kubernetes DevBox with Kind, kubectl, Helm, and k9s for local K8s workflows." \
       org.opencontainers.image.version="1.0.0" \
       org.opencontainers.image.authors="Vuong-Quoc Nguyen Huynh" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.source="https://github.com/<your-repo>/linux-dev-box" \
-      org.opencontainers.image.documentation="https://github.com/<your-repo>/README.md" \
+      org.opencontainers.image.source="https://github.com/quocnguyenx43/devbox-labs" \
+      org.opencontainers.image.documentation="https://github.com/quocnguyenx43/devbox-labs/README.md" \
       maintainer="Vuong-Quoc Nguyen Huynh <quocnguyenx43@gmail.com>"
 
 # Tools version

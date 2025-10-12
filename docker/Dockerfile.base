@@ -13,8 +13,8 @@ LABEL org.opencontainers.image.title="DevBox Base" \
       org.opencontainers.image.version="1.0.0" \
       org.opencontainers.image.authors="Vuong-Quoc Nguyen Huynh" \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.source="https://github.com/<your-repo>/linux-dev-box" \
-      org.opencontainers.image.documentation="https://github.com/<your-repo>/README.md" \
+      org.opencontainers.image.source="https://github.com/quocnguyenx43/devbox-labs" \
+      org.opencontainers.image.documentation="https://github.com/quocnguyenx43/devbox-labs/README.md" \
       maintainer="Vuong-Quoc Nguyen Huynh <quocnguyenx43@gmail.com>"
 
 # Prevent user prompts during package installs
@@ -53,4 +53,3 @@ RUN echo "source /usr/share/bash-completion/bash_completion" >> ~/.bashrc && \
 WORKDIR /workspace
 
 CMD ["/bin/bash"]
-
