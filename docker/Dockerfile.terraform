@@ -1,0 +1,34 @@
+# -------------------------------------------------------------------
+# DevBox Terraform: adds Terraform + cloud CLIs
+# -------------------------------------------------------------------
+FROM devbox-base:latest
+
+LABEL org.opencontainers.image.title="DevBox K8S" \
+      org.opencontainers.image.description="Infrastructure DevBox with Terraform, AWS CLI, Azure CLI, and Google Cloud SDK." \
+      org.opencontainers.image.version="1.0.0" \
+      org.opencontainers.image.authors="Vuong-Quoc Nguyen Huynh" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.source="https://github.com/<your-repo>/linux-dev-box" \
+      org.opencontainers.image.documentation="https://github.com/<your-repo>/README.md" \
+      maintainer="Vuong-Quoc Nguyen Huynh <quocnguyenx43@gmail.com>"
+
+# Tools version
+ENV TERRAFORM_VERSION=1.13.3
+ENV AWSCLI_VERSION=2.18.10
+
+# -------------------------------------------------------------------
+# Install Terraform
+# -------------------------------------------------------------------
+RUN curl -Lo /tmp/terraform.zip https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip && \
+    unzip /tmp/terraform.zip -d /usr/local/bin && rm -f /tmp/terraform.zip
+
+RUN curl https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip -o "awscliv2.zip" && \
+    unzip awscliv2.zip && ./aws/install && rm -rf awscliv2.zip aws/
+
+# Optional: Azure CLI and GCloud
+RUN curl -sL https://aka.ms/InstallAzureCLIDeb | bash && \
+    curl -sSL https://sdk.cloud.google.com | bash
+
+WORKDIR /workspace
+
+CMD ["/bin/bash"]

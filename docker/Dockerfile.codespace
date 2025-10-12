@@ -1,0 +1,25 @@
+# -------------------------------------------------------------------
+# DevBox Codespace: optimized for GitHub Codespaces
+# -------------------------------------------------------------------
+FROM devbox-k8s:latest
+
+LABEL org.opencontainers.image.title="DevBox Codespace" \
+      org.opencontainers.image.description="Optimized DevBox image for GitHub Codespaces with preconfigured tools and extensions." \
+      org.opencontainers.image.version="1.0.0"
+
+# Install developer comfort tools
+RUN apt-get update && apt-get install -y \
+    htop \
+    tree \
+    fzf \
+    zsh \
+    && rm -rf /var/lib/apt/lists/*
+
+# Setup Oh My Zsh for better shell UX
+RUN sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" || true
+
+# Add VSCode CLI (useful inside Codespaces)
+RUN curl -L https://aka.ms/install-vscode-server/setup.sh | bash || true
+
+WORKDIR /workspace
+CMD ["/bin/zsh"]

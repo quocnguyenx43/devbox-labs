@@ -1,0 +1,32 @@
+# CI/CD pipeline for Docker image builds
+
+name: Build and Push DevBox Images
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'docker/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        flavor: [base, k8s, terraform, codespace]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build and push image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: docker/Dockerfile.${{ matrix.flavor }}
+          push: true
+          tags: |
+            quocnguyenx43/devbox-${{ matrix.flavor }}:latest
+            quocnguyenx43/devbox-${{ matrix.flavor }}:${{ github.sha }}

@@ -1,0 +1,55 @@
+# -------------------------------------------------------------------
+# DevBox Base: Ubuntu + Docker CLI + essentials
+# -------------------------------------------------------------------
+FROM ubuntu:24.04
+
+LABEL MAINTAINER="quocnguyenx43"
+
+# -------------------------------------------------------------------
+# Metadata
+# -------------------------------------------------------------------
+LABEL org.opencontainers.image.title="DevBox Base" \
+      org.opencontainers.image.description="Base image for DevBox Labs with Ubuntu + Docker CLI + essential tools." \
+      org.opencontainers.image.version="1.0.0" \
+      org.opencontainers.image.authors="Vuong-Quoc Nguyen Huynh" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.source="https://github.com/<your-repo>/linux-dev-box" \
+      org.opencontainers.image.documentation="https://github.com/<your-repo>/README.md" \
+      maintainer="Vuong-Quoc Nguyen Huynh <quocnguyenx43@gmail.com>"
+
+# Prevent user prompts during package installs
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install dependencies and common tools
+RUN apt-get update && apt-get install -y \
+    apt-transport-https \
+    ca-certificates \
+    curl \
+    gnupg \
+    lsb-release \
+    git \
+    bash-completion \
+    vim \
+    unzip \
+    sudo \
+    && rm -rf /var/lib/apt/lists/*
+
+# -------------------------------------------------------------------
+# Install Docker CLI (no daemon)
+# -------------------------------------------------------------------
+RUN curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /usr/share/keyrings/docker.gpg && \
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker.gpg] \
+    https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" \
+    | tee /etc/apt/sources.list.d/docker.list > /dev/null && \
+    apt-get update && apt-get install -y docker-ce-cli && \
+    rm -rf /var/lib/apt/lists/*
+
+# -------------------------------------------------------------------
+# Add Docker CLI autocompletion
+# -------------------------------------------------------------------
+RUN echo "source /usr/share/bash-completion/bash_completion" >> ~/.bashrc && \
+    echo "complete -F _docker docker" >> ~/.bashrc
+
+WORKDIR /workspace
+
+CMD ["/bin/bash"]

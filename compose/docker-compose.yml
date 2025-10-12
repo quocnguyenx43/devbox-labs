@@ -1,0 +1,22 @@
+networks:
+  devnet:
+    driver: bridge
+
+services:
+  devbox-k8s:
+    image: quocnguyuenx43/devbox:full
+    privileged: true                               # Required for kind
+    volumes:
+      - ../mounts/workspace:/workspace             # Mount folder
+      - /var/run/docker.sock:/var/run/docker.sock  # Access host Docker
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+    ports:
+      - "8001:8001"
+      - "8002:8002"
+    environment:
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - KUBECONFIG=/workspace/.kube/config
+    networks:
+      - devnet
