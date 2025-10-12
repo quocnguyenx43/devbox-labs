@@ -4,7 +4,7 @@ name: Build and Push DevBox Images
 
 on:
   push:
-    branches: [ main ]
+    branches: [ master ]
     paths:
       - 'docker/**'
 
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        flavor: [base, k8s, terraform, codespace]
+        flavor: [base]
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
